@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= project.name %> — Service Fair</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">SF</div>
+        <div>
+          <h1 class="title">Service Fair Gallery</h1>
+          <p class="subtitle">Browse service projects and learn what they’re about.</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="navLink" href="/service-projects">Gallery</a>
+        <a class="navLink" href="#">About</a>
+        <a class="navLink" href="#">Schedule</a>
+        <a class="navLink" href="#">Contact</a>
+      </nav>
+    </header>
+
+    <main class="detailLayout">
+      <section class="card detailPane">
+        <div class="detailHeader">
+          <div class="detailThumb hero <%= project.themeClass || 't1' %>" aria-hidden="true"></div>
+          <div>
+            <h2 class="h2 detailTitle"><%= project.name %></h2>
+            <p class="muted">
+              Category: <%= project.category || 'General' %>
+              <% if (project.tableNumber) { %> • Table <%= project.tableNumber %><% } %>
+              <% if (project.timeLabel) { %> • <%= project.timeLabel %><% } %>
+            </p>
+          </div>
+        </div>
+
+        <div class="detailSection">
+          <h3 class="h3">About this service project</h3>
+          <p class="bodyText"><%= project.description || '' %></p>
+        </div>
+
+        <div class="detailSection">
+          <h3 class="h3">At the fair today</h3>
+          <div class="detailGrid">
+            <div class="infoCard">
+              <div class="infoLabel">Location</div>
+              <div class="infoValue"><%= project.locationLabel || 'TBD' %></div>
+            </div>
+            <div class="infoCard">
+              <div class="infoLabel">Table</div>
+              <div class="infoValue"><%= project.tableNumber || 'TBD' %></div>
+            </div>
+            <div class="infoCard">
+              <div class="infoLabel">Time</div>
+              <div class="infoValue"><%= project.timeLabel || 'TBD' %></div>
+            </div>
+            <div class="infoCard">
+              <div class="infoLabel">Category</div>
+              <div class="infoValue"><%= project.category || 'General' %></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detailSection">
+          <h3 class="h3">Attendance / Check-in (placeholder)</h3>
+          <div class="checkin">
+            <label class="label" for="studentId">Student ID / Name</label>
+            <input id="studentId" class="input" type="text" placeholder="Type your name..." />
+            <button class="btn" type="button">Check In</button>
+
+            <div class="callout">
+              <strong>Heads up:</strong> This is a front-end placeholder so the layout feels real.
+            </div>
+          </div>
+        </div>
+
+        <div class="detailFooter">
+          <a class="btn btnGhost" href="/service-projects">Back to Gallery</a>
+        </div>
+      </section>
+
+      <aside class="card sidebar">
+        <h2 class="h2">More service projects</h2>
+        <p class="muted">Quick links</p>
+
+        <div class="miniList">
+          <% moreProjects.forEach(p => { %>
+            <a class="miniItem" href="/service-projects/<%= p._id %>">
+              <span class="miniDot"></span>
+              <%= p.name %>
+            </a>
+          <% }) %>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="muted">Service Fair Gallery</div>
+    </footer>
+  </div>
+</body>
+</html>

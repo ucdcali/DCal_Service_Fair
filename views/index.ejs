@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Fair Gallery</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">SF</div>
+        <div>
+          <h1 class="title">Service Fair Gallery</h1>
+          <p class="subtitle">Browse service projects and learn what they’re about.</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="navLink active" href="/service-projects">Gallery</a>
+        <a class="navLink" href="#">About</a>
+        <a class="navLink" href="#">Schedule</a>
+        <a class="navLink" href="#">Contact</a>
+      </nav>
+    </header>
+
+    <section class="controls card">
+      <form class="controlsRow" method="GET" action="/service-projects">
+        <div class="searchWrap">
+          <label class="label" for="q">Search</label>
+          <input id="q" class="input" type="text" name="q" value="<%= q %>" placeholder="Search service projects..." />
+        </div>
+
+        <div class="selectWrap">
+          <label class="label" for="category">Category</label>
+          <select id="category" class="input" name="category">
+            <option <%= category === '' || category === 'All categories' ? 'selected' : '' %>>All categories</option>
+            <option <%= category === 'Environment' ? 'selected' : '' %>>Environment</option>
+            <option <%= category === 'Education' ? 'selected' : '' %>>Education</option>
+            <option <%= category === 'Health & Wellness' ? 'selected' : '' %>>Health & Wellness</option>
+            <option <%= category === 'Community' ? 'selected' : '' %>>Community</option>
+            <option <%= category === 'Community Support' ? 'selected' : '' %>>Community Support</option>
+            <option <%= category === 'Animal Welfare' ? 'selected' : '' %>>Animal Welfare</option>
+          </select>
+        </div>
+
+        <div class="selectWrap">
+          <label class="label" for="sort">Sort</label>
+          <select id="sort" class="input" name="sort">
+            <option value="featured" <%= sort === 'featured' ? 'selected' : '' %>>Featured</option>
+            <option value="az" <%= sort === 'az' ? 'selected' : '' %>>A → Z</option>
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+          </select>
+        </div>
+
+        <div class="btnWrap">
+          <button class="btn" type="submit">Apply</button>
+          <a class="btn btnGhost" href="/service-projects">Reset</a>
+        </div>
+      </form>
+
+      <div class="chips">
+        <span class="chip">✨ Service Fair</span>
+        <span class="chip">🧭 Explore</span>
+        <span class="chip">📝 Learn</span>
+        <span class="chip">✅ Check in</span>
+      </div>
+    </section>
+
+    <main class="card">
+      <div class="sectionHeader">
+        <h2 class="h2">Service Projects</h2>
+        <p class="muted"><%= projects.length %> result(s)</p>
+      </div>
+
+      <div class="grid">
+        <% projects.forEach(p => { %>
+          <article class="projCard">
+            <div class="thumb <%= p.themeClass || 't1' %>">
+              <div class="thumbBadge"><%= p.category || 'General' %></div>
+            </div>
+
+            <div class="projBody">
+              <h3 class="projTitle">
+                <a class="cardLink" href="/service-projects/<%= p._id %>"><%= p.name %></a>
+              </h3>
+
+              <p class="projTagline"><%= p.tagline || '' %></p>
+
+              <div class="projMeta">
+                <% if (p.tableNumber) { %>
+                  <span class="metaPill">Table <%= p.tableNumber %></span>
+                <% } %>
+                <% if (p.timeLabel) { %>
+                  <span class="metaPill"><%= p.timeLabel %></span>
+                <% } %>
+              </div>
+
+              <div class="projActions">
+                <a class="smallBtn" href="/service-projects/<%= p._id %>">View Details</a>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="muted">Service Fair Gallery - Created by DCal</div>
+    </footer>
+  </div>
+</body>
+</html>
